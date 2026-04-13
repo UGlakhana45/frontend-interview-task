@@ -1,0 +1,350 @@
+/* App.css - Main Navigation and Layout */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Navigation Sidebar */
+.app-nav {
+  width: 280px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nav-header h1 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.nav-subtitle {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-tab:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.nav-tab.active {
+  background: white;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.tab-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.nav-tab.active .tab-number {
+  background: #667eea;
+  color: white;
+}
+
+.tab-title {
+  flex: 1;
+  text-align: left;
+}
+
+/* Main Content Area */
+.app-main {
+  flex: 1;
+  margin-left: 280px;
+  padding: 32px;
+  background: #f5f5f5;
+  overflow-y: auto;
+}
+
+.question-header {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.question-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.question-description {
+  margin: 0;
+  font-size: 15px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Question Content */
+.question-content {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+/* Footer */
+.question-footer {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.footer-notes {
+  margin-bottom: 24px;
+}
+
+.footer-notes h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.footer-notes ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.footer-notes li {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.footer-notes li:last-child {
+  margin-bottom: 0;
+}
+
+.footer-code-link {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.footer-code-link p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .app-nav {
+    width: 240px;
+  }
+
+  .app-main {
+    margin-left: 240px;
+    padding: 24px;
+  }
+
+  .question-header {
+    padding: 20px;
+  }
+
+  .question-header h2 {
+    font-size: 24px;
+  }
+
+  .question-footer {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+
+  .app-nav {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 16px;
+  }
+
+  .nav-container {
+    gap: 16px;
+  }
+
+  .nav-header h1 {
+    font-size: 20px;
+  }
+
+  .nav-tabs {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .nav-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .tab-title {
+    display: none;
+  }
+
+  .tab-number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .app-main {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .question-header {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .question-header h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .question-description {
+    font-size: 13px;
+  }
+
+  .question-footer {
+    padding: 16px;
+  }
+
+  .footer-notes h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .footer-notes ul {
+    padding-left: 16px;
+  }
+
+  .footer-notes li {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 12px;
+  }
+
+  .question-header {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .question-header h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .question-description {
+    font-size: 12px;
+  }
+
+  .question-footer {
+    padding: 12px;
+  }
+
+  .nav-header h1 {
+    font-size: 18px;
+  }
+
+  .nav-subtitle {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "frontend-interview-task",
+  "version": "1.0.0",
+  "description": "Complete frontend interview task solutions - Q1-Q3",
+  "main": "index.jsx",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [
+    "react",
+    "interview",
+    "frontend",
+    "loan-repayment",
+    "form-validation",
+    "kyc-debugging"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.3.9"
+  }
+}
