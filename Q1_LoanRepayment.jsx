@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import './Q1_LoanRepayment.css';
+import React, { useState } from "react";
+import "./Q1_LoanRepayment.css";
 
 /**
  * Q1: Loan Repayment Screen
- * 
- * Problem: 3 upcoming EMIs, one is overdue. PM hasn't specified how to 
+ *
+ * Problem: 3 upcoming EMIs, one is overdue. PM hasn't specified how to
  * visually distinguish them or what happens when tapped.
- * 
+ *
  * Approach:
  * 1. Clarify with PM on regulatory vs UX requirements
  * 2. Visual distinction: Red border + badge for overdue
@@ -16,34 +16,36 @@ import './Q1_LoanRepayment.css';
 const LoanRepaymentScreen = () => {
   const [selectedEMI, setSelectedEMI] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [actionMessage, setActionMessage] = useState("");
+  const [actionType, setActionType] = useState("");
 
   // Sample data: 3 EMIs, one overdue
   const emis = [
     {
       id: 1,
       amount: 15000,
-      dueDate: '2024-03-15',
-      status: 'overdue',
+      dueDate: "2024-03-15",
+      status: "overdue",
       daysOverdue: 8,
       penalty: 250,
-      loanId: 'LOAN-001'
+      loanId: "LOAN-001",
     },
     {
       id: 2,
       amount: 15000,
-      dueDate: '2024-04-15',
-      status: 'upcoming',
+      dueDate: "2024-04-15",
+      status: "upcoming",
       daysRemaining: 12,
-      loanId: 'LOAN-001'
+      loanId: "LOAN-001",
     },
     {
       id: 3,
       amount: 15000,
-      dueDate: '2024-05-15',
-      status: 'upcoming',
+      dueDate: "2024-05-15",
+      status: "upcoming",
       daysRemaining: 42,
-      loanId: 'LOAN-001'
-    }
+      loanId: "LOAN-001",
+    },
   ];
 
   const handleEMITap = (emi) => {
@@ -52,40 +54,46 @@ const LoanRepaymentScreen = () => {
   };
 
   const handlePayNow = (emi) => {
-    console.log('Navigate to payment screen for EMI:', emi.id);
-    // Would navigate to payment gateway here
+    console.log("Navigate to payment screen for EMI:", emi.id);
+    setActionType("success");
+    setActionMessage(
+      `Payment flow started for EMI #${emi.id}. In production, this would open the payment gateway.`,
+    );
   };
 
   const handleRequestExtension = (emi) => {
-    console.log('Request extension for EMI:', emi.id);
-    // Would show extension request form
+    console.log("Request extension for EMI:", emi.id);
+    setActionType("info");
+    setActionMessage(
+      `Extension request started for EMI #${emi.id}. In production, this would open the request form.`,
+    );
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
+    return new Date(dateString).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
     });
   };
 
   const EMICard = ({ emi, isOverdue }) => (
     <div
-      className={`emi-card ${isOverdue ? 'emi-overdue' : 'emi-upcoming'}`}
+      className={`emi-card ${isOverdue ? "emi-overdue" : "emi-upcoming"}`}
       onClick={() => handleEMITap(emi)}
       role="button"
       tabIndex={0}
-      onKeyPress={(e) => e.key === 'Enter' && handleEMITap(emi)}
+      onKeyPress={(e) => e.key === "Enter" && handleEMITap(emi)}
     >
       <div className="emi-header">
-        <div className="emi-amount">₹{emi.amount.toLocaleString('en-IN')}</div>
+        <div className="emi-amount">₹{emi.amount.toLocaleString("en-IN")}</div>
         {isOverdue && <span className="emi-badge">Overdue</span>}
       </div>
 
       <div className="emi-details">
         <div className="emi-detail-row">
           <span className="label">Due Date</span>
-          <span className={`value ${isOverdue ? 'overdue-text' : ''}`}>
+          <span className={`value ${isOverdue ? "overdue-text" : ""}`}>
             {formatDate(emi.dueDate)}
           </span>
         </div>
@@ -118,12 +126,22 @@ const LoanRepaymentScreen = () => {
         <p className="subtitle">Manage your upcoming EMIs</p>
       </header>
 
+      {actionMessage && (
+        <div
+          className={`action-banner ${actionType}`}
+          role="status"
+          aria-live="polite"
+        >
+          {actionMessage}
+        </div>
+      )}
+
       <div className="emis-list">
         {emis.map((emi) => (
           <EMICard
             key={emi.id}
             emi={emi}
-            isOverdue={emi.status === 'overdue'}
+            isOverdue={emi.status === "overdue"}
           />
         ))}
       </div>
@@ -147,32 +165,43 @@ const LoanRepaymentScreen = () => {
             <div className="modal-body">
               <div className="detail-group">
                 <span className="detail-label">EMI Amount</span>
-                <span className="detail-value">₹{selectedEMI.amount.toLocaleString('en-IN')}</span>
+                <span className="detail-value">
+                  ₹{selectedEMI.amount.toLocaleString("en-IN")}
+                </span>
               </div>
 
               <div className="detail-group">
                 <span className="detail-label">Due Date</span>
-                <span className={`detail-value ${selectedEMI.status === 'overdue' ? 'overdue-text' : ''}`}>
+                <span
+                  className={`detail-value ${selectedEMI.status === "overdue" ? "overdue-text" : ""}`}
+                >
                   {formatDate(selectedEMI.dueDate)}
                 </span>
               </div>
 
-              {selectedEMI.status === 'overdue' && (
+              {selectedEMI.status === "overdue" && (
                 <>
                   <div className="detail-group warning">
                     <span className="detail-label">Days Overdue</span>
-                    <span className="detail-value overdue-text">{selectedEMI.daysOverdue} days</span>
+                    <span className="detail-value overdue-text">
+                      {selectedEMI.daysOverdue} days
+                    </span>
                   </div>
 
                   <div className="detail-group warning">
                     <span className="detail-label">Penalty Charges</span>
-                    <span className="detail-value penalty">₹{selectedEMI.penalty}</span>
+                    <span className="detail-value penalty">
+                      ₹{selectedEMI.penalty}
+                    </span>
                   </div>
 
                   <div className="total-payable">
                     <span>Total Payable (incl. penalty)</span>
                     <span className="total-amount">
-                      ₹{(selectedEMI.amount + selectedEMI.penalty).toLocaleString('en-IN')}
+                      ₹
+                      {(
+                        selectedEMI.amount + selectedEMI.penalty
+                      ).toLocaleString("en-IN")}
                     </span>
                   </div>
                 </>

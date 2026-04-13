@@ -6,7 +6,9 @@
   padding: 16px;
   background: #f5f5f5;
   min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
 }
 
 .header {
@@ -25,6 +27,28 @@
   margin: 0;
   font-size: 14px;
   color: #666;
+}
+
+.action-banner {
+  margin: 0 0 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.action-banner.success {
+  background: #ecfdf3;
+  border-color: #b7ebc6;
+  color: #166534;
+}
+
+.action-banner.info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
 }
 
 /* EMI Cards List */
@@ -57,7 +81,7 @@
 
 /* Upcoming EMI */
 .emi-upcoming {
-  border-left-color: #4CAF50;
+  border-left-color: #4caf50;
 }
 
 /* Overdue EMI */
@@ -290,7 +314,7 @@
 }
 
 .btn-primary {
-  background: #4CAF50;
+  background: #4caf50;
   color: white;
 }
 
@@ -322,6 +346,12 @@
     padding: 12px;
   }
 
+  .action-banner {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
   .header h1 {
     font-size: 24px;
   }
@@ -332,5 +362,60 @@
 
   .modal-content {
     max-height: 90vh;
+  }
+}
+
+@media (min-width: 481px) {
+  .modal-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-content {
+    width: min(560px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+    animation: modalScaleIn 0.24s ease;
+  }
+
+  .modal-header {
+    padding: 20px 20px 12px 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-actions {
+    padding: 20px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .detail-group.warning {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .total-payable {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
   }
 }
